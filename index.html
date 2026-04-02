@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sri Dharun — Cinematographer & Editor</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=Karla:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8CC7A;
+    --dark: #0A0A0A;
+    --dark2: #111111;
+    --dark3: #1A1A1A;
+    --dark4: #222222;
+    --cream: #F5F0E8;
+    --muted: #888880;
+    --text: #E8E4DC;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Karla', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 10px; height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease, width 0.2s ease, height 0.2s ease, opacity 0.2s ease;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(201, 168, 76, 0.5);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.18s ease, width 0.2s ease, height 0.2s ease, opacity 0.2s ease;
+  }
+  .cursor-hover .cursor { width: 14px; height: 14px; }
+  .cursor-hover .cursor-ring { width: 56px; height: 56px; border-color: var(--gold); }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9990;
+    opacity: 0.3;
+  }
+
+  /* Nav */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.5rem 3rem;
+    background: linear-gradient(to bottom, rgba(10,10,10,0.95), transparent);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+  }
+  .nav-links { display: flex; gap: 2.5rem; }
+  .nav-links a {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s;
+    font-weight: 500;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* Hero */
+  .hero {
+    height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 3rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 40%, rgba(201,168,76,0.07) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(201,168,76,0.04) 0%, transparent 50%);
+  }
+  .film-strip-deco {
+    position: absolute;
+    right: -2px; top: 0; bottom: 0;
+    width: 60px;
+    display: flex; flex-direction: column;
+    gap: 0;
+    overflow: hidden;
+  }
+  .film-hole-row {
+    display: flex; flex-direction: column;
+    flex: 1;
+  }
+  .film-hole {
+    width: 28px; height: 22px;
+    background: var(--dark3);
+    border-radius: 3px;
+    margin: 4px auto;
+    border: 1px solid #2a2a2a;
+    flex-shrink: 0;
+  }
+  .film-strip-deco::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+    opacity: 0.3;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.3s forwards;
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 13vw, 11rem);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    color: var(--cream);
+    opacity: 0;
+    animation: fadeUp 0.8s 0.5s forwards;
+  }
+  .hero-title span { color: var(--gold); }
+  .hero-sub {
+    margin-top: 1.5rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    max-width: 400px;
+    line-height: 2;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.7s forwards;
+  }
+  .hero-line {
+    position: absolute;
+    bottom: 5rem; right: 3rem;
+    display: flex; align-items: center; gap: 1rem;
+    opacity: 0;
+    animation: fadeIn 1s 1.2s forwards;
+  }
+  .hero-line span {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+  .scroll-line {
+    width: 1px; height: 60px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollDrop 1.5s 1.5s ease infinite;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes scrollDrop {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  /* Section base */
+  section {
+    padding: 7rem 3rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .section-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, rgba(201,168,76,0.4), transparent);
+    max-width: 60px;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    line-height: 1.1;
+    color: var(--cream);
+    margin-bottom: 1rem;
+  }
+
+  /* Reveal animation */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* About */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 5rem;
+    align-items: start;
+    margin-top: 3rem;
+  }
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+  .stat-card {
+    border: 1px solid rgba(201,168,76,0.15);
+    padding: 1.5rem;
+    background: var(--dark2);
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 2px;
+    background: linear-gradient(to right, var(--gold), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .stat-card:hover { border-color: rgba(201,168,76,0.35); }
+  .stat-card:hover::before { opacity: 1; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-desc {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.4rem;
+  }
+  .about-text {
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: rgba(232,228,220,0.75);
+  }
+  .about-text p + p { margin-top: 1.2rem; }
+  .about-highlight {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    font-style: italic;
+    color: var(--cream);
+    border-left: 2px solid var(--gold);
+    padding-left: 1.5rem;
+    margin: 2rem 0;
+    line-height: 1.6;
+  }
+  .skills-list {
+    display: flex; flex-wrap: wrap; gap: 0.6rem;
+    margin-top: 2rem;
+  }
+  .skill-tag {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.25);
+    padding: 0.4rem 0.9rem;
+    transition: background 0.3s;
+  }
+  .skill-tag:hover { background: rgba(201,168,76,0.08); }
+
+  /* Projects */
+  .projects-section {
+    padding: 7rem 0;
+    max-width: 100%;
+    background: var(--dark2);
+  }
+  .projects-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 3rem;
+  }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+  .project-card {
+    background: var(--dark3);
+    border: 1px solid rgba(255,255,255,0.05);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.4s ease, border-color 0.3s;
+  }
+  .project-card:hover { transform: translateY(-6px); border-color: rgba(201,168,76,0.25); }
+  .project-card.featured {
+    grid-column: span 2;
+  }
+  .project-thumb {
+    aspect-ratio: 16/9;
+    background: var(--dark4);
+    position: relative;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .project-card.featured .project-thumb { aspect-ratio: 21/9; }
+  .project-icon {
+    font-size: 3rem;
+    opacity: 0.15;
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    transition: opacity 0.3s;
+  }
+  .project-card:hover .project-icon { opacity: 0.25; }
+  .project-frame-deco {
+    position: absolute;
+    inset: 10px;
+    border: 1px solid rgba(201,168,76,0.1);
+    pointer-events: none;
+    transition: border-color 0.3s;
+  }
+  .project-card:hover .project-frame-deco { border-color: rgba(201,168,76,0.25); }
+  .corner {
+    position: absolute;
+    width: 12px; height: 12px;
+    border-color: var(--gold);
+    border-style: solid;
+    opacity: 0.4;
+  }
+  .corner.tl { top: 0; left: 0; border-width: 1.5px 0 0 1.5px; }
+  .corner.tr { top: 0; right: 0; border-width: 1.5px 1.5px 0 0; }
+  .corner.bl { bottom: 0; left: 0; border-width: 0 0 1.5px 1.5px; }
+  .corner.br { bottom: 0; right: 0; border-width: 0 1.5px 1.5px 0; }
+  .project-role-badge {
+    position: absolute;
+    top: 1rem; left: 1rem;
+    font-size: 0.58rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    background: var(--gold);
+    color: var(--dark);
+    padding: 0.3rem 0.7rem;
+    font-weight: 700;
+  }
+  .project-body {
+    padding: 1.4rem 1.5rem 1.6rem;
+  }
+  .project-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+  }
+  .project-card.featured .project-title { font-size: 1.5rem; }
+  .project-desc {
+    font-size: 0.82rem;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+  .project-tags {
+    display: flex; flex-wrap: wrap; gap: 0.4rem;
+    margin-top: 1rem;
+  }
+  .project-tag {
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(201,168,76,0.7);
+    border: 1px solid rgba(201,168,76,0.15);
+    padding: 0.25rem 0.6rem;
+  }
+
+  /* Achievements */
+  .achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3.5rem;
+  }
+  .achievement-card {
+    position: relative;
+    padding: 2rem 1.8rem;
+    background: var(--dark2);
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: border-color 0.3s, background 0.3s;
+    overflow: hidden;
+  }
+  .achievement-card:hover {
+    border-color: rgba(201,168,76,0.2);
+    background: var(--dark3);
+  }
+  .achievement-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    line-height: 1;
+    color: rgba(201,168,76,0.07);
+    position: absolute;
+    top: 0.5rem; right: 1rem;
+    pointer-events: none;
+  }
+  .achievement-icon {
+    font-size: 1.4rem;
+    margin-bottom: 1.2rem;
+  }
+  .achievement-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem;
+    color: var(--cream);
+    margin-bottom: 0.6rem;
+    line-height: 1.3;
+  }
+  .achievement-desc {
+    font-size: 0.82rem;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+  .achievement-year {
+    margin-top: 1.2rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.7;
+  }
+
+  /* Education */
+  .education-timeline {
+    margin-top: 3.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+  }
+  .education-timeline::before {
+    content: '';
+    position: absolute;
+    left: 120px;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), rgba(201,168,76,0.1));
+    opacity: 0.3;
+  }
+  .edu-item {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 3rem;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    position: relative;
+  }
+  .edu-item::after {
+    content: '';
+    position: absolute;
+    left: 113px;
+    top: 3rem;
+    width: 15px; height: 15px;
+    background: var(--dark);
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    opacity: 0.6;
+  }
+  .edu-year {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    padding-top: 0.2rem;
+    text-align: right;
+    padding-right: 2rem;
+  }
+  .edu-content {}
+  .edu-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    color: var(--cream);
+    margin-bottom: 0.3rem;
+  }
+  .edu-institution {
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.8rem;
+  }
+  .edu-desc {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: rgba(232,228,220,0.55);
+  }
+
+  /* Contact */
+  .contact-section {
+    padding: 7rem 0;
+    background: var(--dark2);
+  }
+  .contact-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 3rem;
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+    margin-top: 3.5rem;
+  }
+  .contact-cta {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--cream);
+    line-height: 1.25;
+  }
+  .contact-cta em { color: var(--gold); font-style: italic; }
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.2rem 1.5rem;
+    border: 1px solid rgba(255,255,255,0.06);
+    background: var(--dark3);
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color 0.3s, background 0.3s, transform 0.3s;
+  }
+  .contact-link:hover {
+    border-color: rgba(201,168,76,0.3);
+    background: var(--dark4);
+    transform: translateX(6px);
+  }
+  .contact-link-icon {
+    width: 40px; height: 40px;
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .contact-link-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.2rem;
+  }
+  .contact-link-value {
+    font-size: 0.95rem;
+    color: var(--cream);
+    font-weight: 400;
+  }
+  .contact-arrow {
+    margin-left: auto;
+    color: var(--gold);
+    font-size: 1.1rem;
+    opacity: 0;
+    transform: translateX(-8px);
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .contact-link:hover .contact-arrow { opacity: 1; transform: translateX(0); }
+
+  .roles-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .role-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .role-dot {
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .role-name {
+    font-size: 0.9rem;
+    color: var(--cream);
+  }
+  .role-desc {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-left: auto;
+    text-align: right;
+  }
+
+  /* Footer */
+  footer {
+    padding: 2rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(255,255,255,0.04);
+    max-width: 100%;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 0.1em;
+    color: rgba(201,168,76,0.4);
+  }
+  .footer-copy {
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(136,136,128,0.4);
+  }
+
+  /* Divider */
+  .section-divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(201,168,76,0.15), transparent);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card.featured { grid-column: span 1; }
+    .achievements-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .education-timeline::before { left: 80px; }
+    .edu-item { grid-template-columns: 80px 1fr; gap: 1.5rem; }
+    .edu-item::after { left: 73px; }
+    .hero { padding: 0 1.5rem 4rem; }
+    .hero-title { font-size: clamp(3.5rem, 15vw, 8rem); }
+    .projects-inner, .contact-inner { padding: 0 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Sri Dharun</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#achievements">Achievements</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="film-strip-deco" id="filmStrip"></div>
+  <p class="hero-eyebrow">Cinematographer · Editor · Visual Artist</p>
+  <h1 class="hero-title">Sri<br><span>Dharun</span></h1>
+  <p class="hero-sub">Telling stories through light, motion & the cut — from the edit suite to the event floor</p>
+  <div class="hero-line">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label reveal">About</p>
+  <h2 class="section-title reveal">Frames & Feelings</h2>
+  <div class="about-grid">
+    <div>
+      <div class="about-stats">
+        <div class="stat-card reveal">
+          <div class="stat-num">6</div>
+          <div class="stat-desc">Film Projects</div>
+        </div>
+        <div class="stat-card reveal">
+          <div class="stat-num">2</div>
+          <div class="stat-desc">Edited Short Films</div>
+        </div>
+        <div class="stat-card reveal">
+          <div class="stat-num">1</div>
+          <div class="stat-desc">NASA Project</div>
+        </div>
+        <div class="stat-card reveal">
+          <div class="stat-num">∞</div>
+          <div class="stat-desc">Ideas in Progress</div>
+        </div>
+      </div>
+      <div class="skills-list" style="margin-top: 2rem;">
+        <span class="skill-tag">Video Editing</span>
+        <span class="skill-tag">Cinematography</span>
+        <span class="skill-tag">Videography</span>
+        <span class="skill-tag">Visual Arts</span>
+        <span class="skill-tag">Storytelling</span>
+        <span class="skill-tag">Event Coverage</span>
+        <span class="skill-tag">Film Production</span>
+        <span class="skill-tag">Creative Direction</span>
+      </div>
+    </div>
+    <div>
+      <blockquote class="about-highlight reveal">"Every frame is a decision. Every cut, a statement."</blockquote>
+      <div class="about-text reveal">
+        <p>A student filmmaker and visual artist with a passion for storytelling through the lens. From collaborating on a NASA project in 6th grade to editing short films and covering major school events — creativity has always been at the core.</p>
+        <p>With roles spanning editor, videographer, and artist across 6 productions, I bring both technical skill and artistic vision to every project. My work lives at the intersection of emotion and precision — where a single cut can change everything.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- PROJECTS -->
+<div class="projects-section" id="projects">
+  <div class="projects-inner">
+    <p class="section-label reveal">Work</p>
+    <h2 class="section-title reveal">The Reel</h2>
+    <div class="projects-grid">
+
+      <!-- Featured -->
+      <div class="project-card featured reveal">
+        <div class="project-thumb">
+          <div class="project-icon">SHORT FILM I</div>
+          <div class="project-frame-deco">
+            <div class="corner tl"></div><div class="corner tr"></div>
+            <div class="corner bl"></div><div class="corner br"></div>
+          </div>
+          <div class="project-role-badge">Editor</div>
+        </div>
+        <div class="project-body">
+          <h3 class="project-title">Short Film — Edit #1</h3>
+          <p class="project-desc">Handled the complete post-production edit for this short film — assembling raw footage, pacing the narrative, colour grading, and sound syncing to deliver a cohesive cinematic experience.</p>
+          <div class="project-tags">
+            <span class="project-tag">Editing</span>
+            <span class="project-tag">Post-Production</span>
+            <span class="project-tag">Narrative</span>
+            <span class="project-tag">Colour Grading</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-thumb">
+          <div class="project-icon">SHORT FILM II</div>
+          <div class="project-frame-deco">
+            <div class="corner tl"></div><div class="corner tr"></div>
+            <div class="corner bl"></div><div class="corner br"></div>
+          </div>
+          <div class="project-role-badge">Editor</div>
+        </div>
+        <div class="project-body">
+          <h3 class="project-title">Short Film — Edit #2</h3>
+          <p class="project-desc">Second editorial role in a short film — refining the cut, managing audio layers, and shaping the emotional arc of the story.</p>
+          <div class="project-tags">
+            <span class="project-tag">Editing</span>
+            <span class="project-tag">Audio</span>
+            <span class="project-tag">Storytelling</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-thumb">
+          <div class="project-icon">SHORT FILM III</div>
+          <div class="project-frame-deco">
+            <div class="corner tl"></div><div class="corner tr"></div>
+            <div class="corner bl"></div><div class="corner br"></div>
+          </div>
+          <div class="project-role-badge">Artist · Videographer</div>
+        </div>
+        <div class="project-body">
+          <h3 class="project-title">Short Film — On Set</h3>
+          <p class="project-desc">Wore two hats — as visual artist contributing to the production design, and as videographer capturing footage on set.</p>
+          <div class="project-tags">
+            <span class="project-tag">Videography</span>
+            <span class="project-tag">Visual Art</span>
+            <span class="project-tag">Production</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-thumb">
+          <div class="project-icon">ANNUAL DAY</div>
+          <div class="project-frame-deco">
+            <div class="corner tl"></div><div class="corner tr"></div>
+            <div class="corner bl"></div><div class="corner br"></div>
+          </div>
+          <div class="project-role-badge">Trailer · Promo</div>
+        </div>
+        <div class="project-body">
+          <h3 class="project-title">Annual Day Trailer / Promo</h3>
+          <p class="project-desc">Created the official promo trailer for the school's Annual Day — a high-energy edit built to generate excitement and capture the event's spirit.</p>
+          <div class="project-tags">
+            <span class="project-tag">Promo</span>
+            <span class="project-tag">Motion</span>
+            <span class="project-tag">Event</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card featured reveal">
+        <div class="project-thumb">
+          <div class="project-icon">SPORTS DAY</div>
+          <div class="project-frame-deco">
+            <div class="corner tl"></div><div class="corner tr"></div>
+            <div class="corner bl"></div><div class="corner br"></div>
+          </div>
+          <div class="project-role-badge">Coverage</div>
+        </div>
+        <div class="project-body">
+          <h3 class="project-title">Sports Day Event Coverage</h3>
+          <p class="project-desc">Full cinematographic coverage of the school Sports Day — capturing action sequences, key moments, and the energy of the event into a compelling edited piece.</p>
+          <div class="project-tags">
+            <span class="project-tag">Event Coverage</span>
+            <span class="project-tag">Action Shots</span>
+            <span class="project-tag">Editing</span>
+            <span class="project-tag">Documentary</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <p class="section-label reveal">Achievements</p>
+  <h2 class="section-title reveal">Beyond the Lens</h2>
+  <div class="achievements-grid">
+
+    <div class="achievement-card reveal">
+      <div class="achievement-number">01</div>
+      <div class="achievement-icon">🚀</div>
+      <h3 class="achievement-title">NASA Project Collaborator</h3>
+      <p class="achievement-desc">Participated in a NASA-affiliated project, gaining early exposure to real-world scientific and creative problem-solving at a remarkable age.</p>
+      <p class="achievement-year">Grade 6</p>
+    </div>
+
+    <div class="achievement-card reveal">
+      <div class="achievement-number">02</div>
+      <div class="achievement-icon">🛡️</div>
+      <h3 class="achievement-title">House Captain — Spartans</h3>
+      <p class="achievement-desc">Elected House Captain of Spartans in the Student Council — a testament to leadership, discipline, and the trust of peers and faculty.</p>
+      <p class="achievement-year">Student Council</p>
+    </div>
+
+    <div class="achievement-card reveal">
+      <div class="achievement-number">03</div>
+      <div class="achievement-icon">🔬</div>
+      <h3 class="achievement-title">SRM University Science Expo</h3>
+      <p class="achievement-desc">Represented at the Science Expo held at SRM University — showcasing scientific aptitude and the ability to communicate complex ideas on a competitive platform.</p>
+      <p class="achievement-year">Grade 9</p>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- EDUCATION -->
+<section id="education">
+  <p class="section-label reveal">Education</p>
+  <h2 class="section-title reveal">The Foundation</h2>
+  <div class="education-timeline">
+    <div class="edu-item reveal">
+      <div class="edu-year">Class XII</div>
+      <div class="edu-content">
+        <h3 class="edu-title">Higher Secondary Certificate</h3>
+        <p class="edu-institution">CBSE Board · Class 12</p>
+        <p class="edu-desc">Senior secondary education under the Central Board of Secondary Education — building analytical, scientific, and creative capabilities that inform every project.</p>
+      </div>
+    </div>
+    <div class="edu-item reveal">
+      <div class="edu-year">Class X</div>
+      <div class="edu-content">
+        <h3 class="edu-title">Secondary School Certificate</h3>
+        <p class="edu-institution">CBSE Board · Class 10</p>
+        <p class="edu-desc">Completed the foundational secondary education with the Central Board of Secondary Education — a period rich with co-curricular achievements and the early sparks of a filmmaking journey.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contact">
+  <div class="contact-inner">
+    <p class="section-label reveal">Contact</p>
+    <div class="contact-grid">
+      <div>
+        <h2 class="contact-cta reveal">Let's make<br>something <em>worth watching.</em></h2>
+        <div class="roles-list" style="margin-top: 2.5rem;">
+          <div class="role-item reveal">
+            <div class="role-dot"></div>
+            <span class="role-name">Video Editing</span>
+            <span class="role-desc">Available</span>
+          </div>
+          <div class="role-item reveal">
+            <div class="role-dot"></div>
+            <span class="role-name">Event Coverage</span>
+            <span class="role-desc">Available</span>
+          </div>
+          <div class="role-item reveal">
+            <div class="role-dot"></div>
+            <span class="role-name">Short Film Collaboration</span>
+            <span class="role-desc">Open to discuss</span>
+          </div>
+          <div class="role-item reveal">
+            <div class="role-dot"></div>
+            <span class="role-name">Creative Projects</span>
+            <span class="role-desc">Always</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="contact-links">
+          <a href="tel:+918247636686" class="contact-link reveal">
+            <div class="contact-link-icon">📞</div>
+            <div>
+              <div class="contact-link-label">Phone</div>
+              <div class="contact-link-value">+91 82476 36686</div>
+            </div>
+            <div class="contact-arrow">→</div>
+          </a>
+          <a href="https://wa.me/918247636686" class="contact-link reveal">
+            <div class="contact-link-icon">💬</div>
+            <div>
+              <div class="contact-link-label">WhatsApp</div>
+              <div class="contact-link-value">Message on WhatsApp</div>
+            </div>
+            <div class="contact-arrow">→</div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Sri Dharun</div>
+  <div class="footer-copy">© 2024 · Sri Dharun · Cinematographer & Editor</div>
+</footer>
+
+<script>
+  // Cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  function animateCursor() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+  document.querySelectorAll('a, .project-card, .achievement-card, .stat-card, .contact-link, .nav-links a').forEach(el => {
+    el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+    el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+  });
+
+  // Film strip holes
+  const strip = document.getElementById('filmStrip');
+  for (let i = 0; i < 40; i++) {
+    const hole = document.createElement('div');
+    hole.className = 'film-hole';
+    strip.appendChild(hole);
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        const siblings = Array.from(entry.target.parentElement.querySelectorAll('.reveal'));
+        const idx = siblings.indexOf(entry.target);
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, idx * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Active nav link on scroll
+  const sections = document.querySelectorAll('section, [id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    document.querySelectorAll('#about, #projects, #achievements, #education, #contact').forEach(s => {
+      if (window.scrollY >= s.offsetTop - 200) current = s.id;
+    });
+    navLinks.forEach(l => {
+      l.style.color = l.getAttribute('href') === '#' + current ? 'var(--gold)' : '';
+    });
+  });
+</script>
+</body>
+</html>
